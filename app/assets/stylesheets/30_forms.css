@@ -234,3 +234,84 @@
   background-color: color-mix(in srgb, var(--status-blocked) 15%, transparent);
   color: var(--status-blocked);
 }
+
+/* Tom Select integration with app form styles.
+ * The vendor theme ships light-only colors and is loaded after app CSS, so
+ * every override needs enough specificity to win the cascade. */
+.form .ts-wrapper.form__select .ts-control,
+.form .ts-wrapper.form__select.input-active .ts-control,
+.form .ts-wrapper.form__select.focus .ts-control {
+  background-color: var(--color-surface);
+  background-image: none;
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  padding: var(--space-2) var(--space-3);
+}
+
+.form .ts-wrapper.form__select .ts-control > input,
+.form .ts-wrapper.form__select .ts-control > input::placeholder {
+  color: var(--color-text);
+}
+
+.form .ts-wrapper.form__select .ts-control > input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form .ts-wrapper.form__select .ts-control:focus-within,
+.form .ts-wrapper.form__select.focus .ts-control,
+.form .ts-wrapper.form__select.input-active .ts-control {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.form .ts-wrapper.form__select .ts-dropdown {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-base);
+}
+
+.form .ts-wrapper.form__select .ts-dropdown .option,
+.form .ts-wrapper.form__select .ts-dropdown .optgroup-header,
+.form .ts-wrapper.form__select .ts-dropdown .create,
+.form .ts-wrapper.form__select .ts-dropdown .no-results {
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.form .ts-wrapper.form__select .ts-dropdown .optgroup-header {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-medium);
+}
+
+.form .ts-wrapper.form__select .ts-dropdown [data-selectable] .highlight {
+  background-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+.form .ts-wrapper.form__select .ts-dropdown .active,
+.form .ts-wrapper.form__select .ts-dropdown [data-selectable].active {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.form .ts-wrapper.form__select.single .ts-control:after {
+  border-color: var(--color-text-muted) transparent transparent;
+}
+
+.form .ts-wrapper.form__select.single.dropdown-active .ts-control:after {
+  border-color: transparent transparent var(--color-text-muted);
+}
+
+.form__group--error .ts-wrapper.form__select .ts-control,
+.form__group--error .ts-wrapper.form__select.focus .ts-control,
+.form__group--error .ts-wrapper.form__select.input-active .ts-control {
+  border-color: var(--color-danger);
+}
