@@ -17,7 +17,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_select "form[action=?]", signup_path
     assert_select "input[name=?]", "user[name]"
     assert_select "input[name=?]", "user[email]"
-    assert_select "input[name=?]", "user[time_zone]"
+    assert_select "select[name=?]", "user[time_zone]"
     assert_select "input[name=?][type=?]", "user[password]", "password"
   end
 

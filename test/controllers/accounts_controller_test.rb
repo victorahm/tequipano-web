@@ -24,6 +24,8 @@ class AccountsControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[name=?][value=?]", "user[name]", @user.name
     assert_select "input[name=?][value=?]", "user[email]", @user.email
     assert_select "input[name=?][type=?]", "user[password]", "password"
+    assert_select "select[data-controller=?][name=?]", "time-zone-select", "user[time_zone]"
+    assert_select "select[name=?] option[value=?][selected]", "user[time_zone]", @user.time_zone
   end
 
   test "account update changes personal data" do

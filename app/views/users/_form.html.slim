@@ -11,7 +11,7 @@
       span.form__error = message
   .form__group class=("form__group--error" if user.errors[:time_zone].any?)
     = f.label :time_zone, "Time zone", class: "form__label form__label--required"
-    = f.text_field :time_zone, class: "form__input", placeholder: "America/Mexico_City"
+    = f.select :time_zone, time_zone_options, { include_blank: "Select a time zone" }, class: "form__select", data: { controller: "time-zone-select", placeholder: "Search time zones..." }
     - user.errors.full_messages_for(:time_zone).each do |message|
       span.form__error = message
   .form__group class=("form__group--error" if user.errors[:password].any?)
